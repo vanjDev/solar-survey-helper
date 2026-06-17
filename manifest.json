@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "SOLAR Survey Helper",
+  "version": "1.0.0",
+  "description": "Popup controls for filling SOLAR survey radio groups. It never submits the form.",
+  "permissions": ["activeTab", "scripting"],
+  "host_permissions": ["https://solar.feutech.edu.ph/survey/*"],
+  "icons": {
+    "16": "assets/icon-16.png",
+    "32": "assets/icon-32.png",
+    "48": "assets/icon-48.png",
+    "128": "assets/icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "SOLAR Survey Helper",
+    "default_icon": {
+      "16": "assets/icon-16.png",
+      "32": "assets/icon-32.png",
+      "48": "assets/icon-48.png",
+      "128": "assets/icon-128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://solar.feutech.edu.ph/survey/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

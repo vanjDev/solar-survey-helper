@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SOLAR Survey Helper</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main>
+      <header class="hero">
+        <img src="assets/icon-48.png" alt="" width="48" height="48">
+        <div>
+          <h1>SOLAR Survey Helper</h1>
+          <p id="status">Open a SOLAR survey page.</p>
+        </div>
+      </header>
+
+      <section class="panel">
+        <h2>Ratings</h2>
+        <label for="ratingValue">Value</label>
+        <div class="row">
+          <select id="ratingValue">
+            <option value="5" selected>5</option>
+            <option value="4">4</option>
+            <option value="3">3</option>
+            <option value="2">2</option>
+            <option value="1">1</option>
+          </select>
+          <button id="setRatings" type="button">Apply</button>
+        </div>
+        <label class="check">
+          <input id="fallbackHighest" type="checkbox" checked>
+          Use highest available when missing
+        </label>
+        <div class="row">
+          <select id="randomMin">
+            <option value="1">Min 1</option>
+            <option value="2">Min 2</option>
+            <option value="3" selected>Min 3</option>
+            <option value="4">Min 4</option>
+            <option value="5">Min 5</option>
+          </select>
+          <select id="randomMax">
+            <option value="1">Max 1</option>
+            <option value="2">Max 2</option>
+            <option value="3">Max 3</option>
+            <option value="4" selected>Max 4</option>
+            <option value="5">Max 5</option>
+          </select>
+        </div>
+        <button id="randomRatings" class="wide" type="button">Randomize ratings</button>
+      </section>
+
+      <section class="panel">
+        <h2>Visit Frequency</h2>
+        <div class="row">
+          <select id="frequencyValue">
+            <option value="1">A - Once a week</option>
+            <option value="2">B - Once a month</option>
+            <option value="3" selected>C - Once a term</option>
+            <option value="4">D - Once a year</option>
+            <option value="5">E - Others</option>
+          </select>
+          <button id="setFrequency" type="button">Apply</button>
+        </div>
+        <button id="randomFrequency" class="wide" type="button">Randomize frequency</button>
+      </section>
+
+      <section class="panel">
+        <h2>Privacy</h2>
+        <button id="agreePrivacy" class="wide" type="button">Check agreement</button>
+      </section>
+
+      <footer>
+        Review every answer before submitting.
+      </footer>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
