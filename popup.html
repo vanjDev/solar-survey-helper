@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>SOLAR Survey Helper</title>
+    <title>SOLAR Evaluation Helper</title>
     <link rel="stylesheet" href="popup.css">
   </head>
   <body>
@@ -11,23 +11,23 @@
       <header class="hero">
         <img src="assets/icon-48.png" alt="" width="48" height="48">
         <div>
-          <h1>SOLAR Survey Helper</h1>
-          <p id="status">Open a SOLAR survey page.</p>
+          <h1>SOLAR Evaluation Helper</h1>
+          <p id="status">Open a supported evaluation page.</p>
         </div>
       </header>
 
       <section class="panel">
-        <h2>Ratings</h2>
+        <h2>Evaluation Ratings</h2>
         <label for="ratingValue">Value</label>
         <div class="row">
           <select id="ratingValue">
-            <option value="5" selected>5</option>
-            <option value="4">4</option>
-            <option value="3">3</option>
-            <option value="2">2</option>
-            <option value="1">1</option>
+            <option value="5" selected>5 - Outstanding / Strongly Agree</option>
+            <option value="4">4 - Above Average / Agree</option>
+            <option value="3">3 - Average / Moderate</option>
+            <option value="2">2 - Below Average / Disagree</option>
+            <option value="1">1 - Poor / Strongly Disagree</option>
           </select>
-          <button id="setRatings" type="button">Apply</button>
+          <button id="setRatings" type="button">Apply rating</button>
         </div>
         <label class="check">
           <input id="fallbackHighest" type="checkbox" checked>
@@ -49,10 +49,11 @@
             <option value="5">Max 5</option>
           </select>
         </div>
-        <button id="randomRatings" class="wide" type="button">Randomize ratings</button>
+        <button id="randomRatings" class="wide" type="button">Randomize rating controls</button>
+        <p class="hint">Works with SOLAR radio groups and OFES rating dropdowns.</p>
       </section>
 
-      <section class="panel">
+      <section id="frequencyPanel" class="panel">
         <h2>Visit Frequency</h2>
         <div class="row">
           <select id="frequencyValue">
@@ -67,13 +68,13 @@
         <button id="randomFrequency" class="wide" type="button">Randomize frequency</button>
       </section>
 
-      <section class="panel">
+      <section id="privacyPanel" class="panel">
         <h2>Privacy</h2>
         <button id="agreePrivacy" class="wide" type="button">Check agreement</button>
       </section>
 
       <footer>
-        Review every answer before submitting.
+        Fills only the page controls. Submission stays manual.
       </footer>
     </main>
     <script src="popup.js"></script>

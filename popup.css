@@ -63,8 +63,17 @@ p {
   margin-top: 6px;
 }
 
+.hint {
+  font-size: 12px;
+  margin-top: 8px;
+}
+
 #status {
   min-height: 38px;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 label {

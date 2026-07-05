@@ -1,10 +1,13 @@
 {
   "manifest_version": 3,
-  "name": "SOLAR Survey Helper",
-  "version": "1.0.0",
-  "description": "Popup controls for filling SOLAR survey radio groups. It never submits the form.",
+  "name": "SOLAR Evaluation Helper",
+  "version": "1.1.0",
+  "description": "Popup controls for supported SOLAR survey and OFES evaluation rating controls. It never submits the form.",
   "permissions": ["activeTab", "scripting"],
-  "host_permissions": ["https://solar.feutech.edu.ph/survey/*"],
+  "host_permissions": [
+    "https://solar.feutech.edu.ph/survey/*",
+    "https://solar.feutech.edu.ph/online/faculty/evaluation*"
+  ],
   "icons": {
     "16": "assets/icon-16.png",
     "32": "assets/icon-32.png",
@@ -13,7 +16,7 @@
   },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "SOLAR Survey Helper",
+    "default_title": "SOLAR Evaluation Helper",
     "default_icon": {
       "16": "assets/icon-16.png",
       "32": "assets/icon-32.png",
@@ -23,7 +26,10 @@
   },
   "content_scripts": [
     {
-      "matches": ["https://solar.feutech.edu.ph/survey/*"],
+      "matches": [
+        "https://solar.feutech.edu.ph/survey/*",
+        "https://solar.feutech.edu.ph/online/faculty/evaluation*"
+      ],
       "js": ["content.js"],
       "run_at": "document_idle"
     }

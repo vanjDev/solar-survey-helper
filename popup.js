@@ -1,5 +1,13 @@
 const statusEl = document.getElementById("status");
 const buttons = Array.from(document.querySelectorAll("button"));
+const frequencyPanel = document.getElementById("frequencyPanel");
+const privacyPanel = document.getElementById("privacyPanel");
+
+const PAGE_KIND = {
+  SOLAR_SURVEY: "solarSurvey",
+  OFES: "ofes",
+  UNSUPPORTED: "unsupported"
+};
 
 function setStatus(message) {
   statusEl.textContent = message;
@@ -16,15 +24,41 @@ async function getActiveTab() {
   return tabs[0];
 }
 
-function isSolarSurvey(tab) {
-  return /^https:\/\/solar\.feutech\.edu\.ph\/survey\//.test(tab?.url || "");
+const SUPPORTED_PAGE_PATTERNS = [
+  /^https:\/\/solar\.feutech\.edu\.ph\/survey\//,
+  /^https:\/\/solar\.feutech\.edu\.ph\/online\/faculty\/evaluation(?:[/?#]|$)/
+];
+
+function getPageKind(tab) {
+  const url = tab?.url || "";
+
+  if (SUPPORTED_PAGE_PATTERNS[0].test(url)) {
+    return PAGE_KIND.SOLAR_SURVEY;
+  }
+
+  if (SUPPORTED_PAGE_PATTERNS[1].test(url)) {
+    return PAGE_KIND.OFES;
+  }
+
+  return PAGE_KIND.UNSUPPORTED;
+}
+
+function isSupportedEvaluationPage(tab) {
+  return getPageKind(tab) !== PAGE_KIND.UNSUPPORTED;
+}
+
+function applyPageMode(pageKind) {
+  const isOfes = pageKind === PAGE_KIND.OFES;
+  frequencyPanel.hidden = isOfes;
+  privacyPanel.hidden = isOfes;
 }
 
 async function sendToPage(message) {
   const tab = await getActiveTab();
+  applyPageMode(getPageKind(tab));
 
-  if (!isSolarSurvey(tab)) {
-    throw new Error("Open https://solar.feutech.edu.ph/survey/ first.");
+  if (!isSupportedEvaluationPage(tab)) {
+    throw new Error("Open a supported SOLAR survey or OFES evaluation page first.");
   }
 
   await chrome.scripting.executeScript({
@@ -46,10 +80,10 @@ function changedMessage(action, result) {
   const skipped = Number(result?.skipped || 0);
 
   if (skipped > 0) {
-    return `${action}: ${changed} changed, ${skipped} skipped.`;
+    return `${action}: ${changed} updated, ${skipped} skipped.`;
   }
 
-  return `${action}: ${changed} changed.`;
+  return `${action}: ${changed} updated.`;
 }
 
 async function run(action, message) {
@@ -67,7 +101,7 @@ async function run(action, message) {
 }
 
 document.getElementById("setRatings").addEventListener("click", () => {
-  run("Ratings", {
+  run("Rating controls", {
     type: "setRatings",
     value: document.getElementById("ratingValue").value,
     fallbackHighest: document.getElementById("fallbackHighest").checked
@@ -78,7 +112,7 @@ document.getElementById("randomRatings").addEventListener("click", () => {
   const min = Number(document.getElementById("randomMin").value);
   const max = Number(document.getElementById("randomMax").value);
 
-  run("Ratings", {
+  run("Rating controls", {
     type: "randomRatings",
     min: Math.min(min, max),
     max: Math.max(min, max)
@@ -104,8 +138,23 @@ sendToPage({ type: "summary" })
   .then((summary) => {
     const ratings = summary?.rating;
     const frequency = summary?.frequency;
-    setStatus(
-      `Ratings ${ratings?.answered || 0}/${ratings?.groups || 0}, frequency ${frequency?.answered || 0}/${frequency?.groups || 0}.`
+    const totalGroups = Object.values(summary || {}).reduce(
+      (total, category) => total + Number(category?.groups || 0),
+      0
     );
+
+    if (totalGroups === 0) {
+      setStatus("No rating controls found. Open a questionnaire first.");
+      return;
+    }
+
+    if ((frequency?.groups || 0) > 0) {
+      setStatus(
+        `Rating controls ${ratings?.answered || 0}/${ratings?.groups || 0}, frequency ${frequency?.answered || 0}/${frequency?.groups || 0}.`
+      );
+      return;
+    }
+
+    setStatus(`Rating controls ${ratings?.answered || 0}/${ratings?.groups || 0}.`);
   })
   .catch((error) => setStatus(error.message || String(error)));
